@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { MapPin, Phone, Mail, Sparkles, ArrowRight, MessageSquare } from "lucide-react";
+import { MapPin, Phone, Mail, ArrowRight, MessageSquare } from "lucide-react";
 import { RESORTS_DATA } from "@/data/resortsData";
 import { CONTACT_CONFIG, buildWhatsAppUrl } from "@/constants/contact";
 import BrandLogo from "@/components/BrandLogo";
@@ -18,7 +18,7 @@ export default function Footer() {
             <BrandLogo variant="light" size="large" />
 
             <p className="text-xs sm:text-sm text-[#b8b0a2] max-w-sm leading-relaxed font-light">
-              Wildvill Stays curates secluded private retreats across Wayanad, Ooty, and Coorg. Experience glass chalets, private pool villas, and misty nature trails managed with thoughtful personalized hospitality.
+              Wildvill Stays brings you handpicked private retreats and treasured heritage properties in Wayanad, Ooty and Coorg. Comfortable stays, warm high-standard hospitality and hands-on care, with sightseeing and travel help on request
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -29,7 +29,7 @@ export default function Footer() {
                 className="px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-semibold flex items-center space-x-2 transition-colors shadow-xs"
               >
                 <MessageSquare className="w-3.5 h-3.5 fill-white" />
-                <span>WhatsApp Concierge</span>
+                <span>Whatsapp Support</span>
               </a>
               <a
                 href={CONTACT_CONFIG.telLink}
@@ -78,20 +78,10 @@ export default function Footer() {
               {RESORTS_DATA.map((r) => (
                 <li key={r.id}>
                   <Link href={`/resorts/${r.slug}`} className="hover:text-[#e8d5b5] transition-colors">
-                    {r.name}
+                    {r.name.replace(/^Wildvill\s+/i, "")}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/experiences" className="hover:text-[#e8d5b5] transition-colors">
-                  Curated Excursions
-                </Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-[#e8d5b5] transition-colors">
-                  Photo Lookbook
-                </Link>
-              </li>
             </ul>
           </div>
 

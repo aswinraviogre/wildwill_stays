@@ -17,7 +17,7 @@ export const CONTACT_CONFIG = {
   telLink: "tel:+919526459920",
   
   // Official reservations email
-  email: "reservations@wildvill.com",
+  email: "enquirywildvillstays@gmail.com",
   
   // Default greeting for generic inquiries
   defaultGreeting: "Hello Wildvill Concierge! I would like to inquire about booking a stay in Wayanad."

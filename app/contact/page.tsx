@@ -10,7 +10,6 @@ import {
   Phone,
   Mail,
   Compass,
-  Sparkles,
   Send,
   MessageSquare,
   Car,
@@ -98,7 +97,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-                    Instant WhatsApp Concierge
+                    Instant Whatsapp Support
                   </div>
                   <div className="text-base font-semibold text-slate-900 group-hover:text-emerald-700 transition-colors">
                     {CONTACT_CONFIG.displayPhone}
@@ -136,8 +135,8 @@ export default function ContactPage() {
                   <div className="text-xs font-bold uppercase tracking-wider text-navy-950">
                     Email Correspondence
                   </div>
-                  <a href="mailto:reservations@wildvill.com" className="text-base font-semibold text-slate-900 hover:text-navy-900">
-                    reservations@wildvill.com
+                  <a href={`mailto:${CONTACT_CONFIG.email}`} className="text-base font-semibold text-slate-900 hover:text-navy-900">
+                    {CONTACT_CONFIG.email}
                   </a>
                   <div className="text-xs text-slate-500 mt-0.5">
                     For corporate retreats, buyout inquiries & event bookings

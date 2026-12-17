@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { WAYANAD_HIGHLIGHTS } from "@/data/resortsData";
-import { Compass, MapPin, ArrowRight, Sparkles } from "lucide-react";
+import { Compass, MapPin, ArrowRight } from "lucide-react";
 
 export default function CuratedExperiences() {
   return (
@@ -12,8 +12,7 @@ export default function CuratedExperiences() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2">
           <div>
-            <div className="inline-flex items-center space-x-1.5 text-[#b58742] text-xs font-bold uppercase tracking-[0.2em] mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center text-[#b58742] text-xs font-bold uppercase tracking-[0.2em] mb-2">
               <span>Immersive Kerala Escapes</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-[#1d2b1f] tracking-tight">

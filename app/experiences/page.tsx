@@ -8,7 +8,6 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Link from "next/link";
 import {
   Compass,
-  Sparkles,
   MapPin,
   Clock,
   Calendar,

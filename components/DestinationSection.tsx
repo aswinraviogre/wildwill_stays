@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RESORTS_DATA, Resort } from "@/data/resortsData";
 import {
-  Sparkles,
   MapPin,
   Compass,
   ArrowRight,
@@ -63,27 +62,51 @@ interface DestinationSectionProps {
 export default function DestinationSection({ onOpenBooking }: DestinationSectionProps) {
   // Default initially to Wayanad where existing properties are located
   const [selectedDestination, setSelectedDestination] = useState<DestinationId>("wayanad");
+  const scrollContainerRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
   const [cardImageIndices, setCardImageIndices] = useState<{ [key: string]: number }>({
     "geo-greens": 0,
     "whispering-woods": 0
   });
 
+  const handleCardScroll = (resortId: string) => {
+    const container = scrollContainerRefs.current[resortId];
+    if (!container) return;
+    const width = container.clientWidth;
+    if (width > 0) {
+      const newIndex = Math.round(container.scrollLeft / width);
+      setCardImageIndices((prev) => {
+        if (prev[resortId] === newIndex) return prev;
+        return { ...prev, [resortId]: newIndex };
+      });
+    }
+  };
+
+  const scrollToImage = (resortId: string, newIdx: number) => {
+    const container = scrollContainerRefs.current[resortId];
+    if (container) {
+      container.scrollTo({
+        left: newIdx * container.clientWidth,
+        behavior: "smooth"
+      });
+    }
+    setCardImageIndices((prev) => ({
+      ...prev,
+      [resortId]: newIdx
+    }));
+  };
+
   const nextImage = (e: React.MouseEvent, resortId: string, max: number) => {
     e.preventDefault();
     e.stopPropagation();
-    setCardImageIndices((prev) => ({
-      ...prev,
-      [resortId]: ((prev[resortId] || 0) + 1) % max
-    }));
+    const nextIdx = ((cardImageIndices[resortId] || 0) + 1) % max;
+    scrollToImage(resortId, nextIdx);
   };
 
   const prevImage = (e: React.MouseEvent, resortId: string, max: number) => {
     e.preventDefault();
     e.stopPropagation();
-    setCardImageIndices((prev) => ({
-      ...prev,
-      [resortId]: ((prev[resortId] || 0) - 1 + max) % max
-    }));
+    const prevIdx = ((cardImageIndices[resortId] || 0) - 1 + max) % max;
+    scrollToImage(resortId, prevIdx);
   };
 
   const activeDestinationInfo = DESTINATIONS.find((d) => d.id === selectedDestination)!;
@@ -156,12 +179,8 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
               {/* Section Header */}
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E8E2D5] pb-4">
                 <div>
-                  <div className="inline-flex items-center space-x-2 text-[#b58742] text-xs font-bold uppercase tracking-[0.2em] mb-1">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Wayanad Sanctuary Collection</span>
-                  </div>
                   <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-[#1d2b1f] tracking-tight">
-                    Featured Private Estates in Wayanad
+                    Find Your Stay in Wayanad
                   </h2>
                   <p className="text-[#656e63] text-xs sm:text-sm mt-1 font-light max-w-2xl">
                     Secluded coffee groves, glass chalets, and private pool villas managed with personalized hospitality.
@@ -177,7 +196,8 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {RESORTS_DATA.map((resort) => {
                   const currentImgIdx = cardImageIndices[resort.id] || 0;
-                  const currentImage = resort.gallery[currentImgIdx] || resort.heroImage;
+                  const galleryImages =
+                    resort.gallery.length > 0 ? resort.gallery : [resort.heroImage];
 
                   return (
                     <div
@@ -186,70 +206,106 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
                     >
                       {/* Property Image Gallery Slider */}
                       <div>
-                        <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
-                          <div
-                            className="absolute inset-0 bg-cover bg-center transition-all duration-700 group-hover:scale-105"
-                            style={{ backgroundImage: `url(${currentImage})` }}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+                        <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden bg-slate-900 select-none">
+                          {/* Touch-friendly horizontal swipeable track */}
+                          <Link
+                            href={`/resorts/${resort.slug}`}
+                            aria-label={`View details for ${resort.name}`}
+                            className="block w-full h-full cursor-pointer"
+                          >
+                            <div
+                              ref={(el) => {
+                                scrollContainerRefs.current[resort.id] = el;
+                              }}
+                              onScroll={() => handleCardScroll(resort.id)}
+                              className="flex w-full h-full overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                            >
+                              {galleryImages.map((imgSrc, imgIdx) => (
+                                <div
+                                  key={imgIdx}
+                                  className="w-full h-full flex-none shrink-0 snap-start snap-always relative overflow-hidden"
+                                >
+                                  <div
+                                    className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                                    style={{ backgroundImage: `url(${imgSrc})` }}
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          </Link>
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
 
                           {/* Badge */}
-                          <div className="absolute top-4 left-4 z-10">
-                            <span className="px-3 py-1 rounded-full bg-[#1b2b1f]/85 backdrop-blur-md text-[11px] font-semibold uppercase tracking-wider text-[#f4efe6] border border-[#c29053]/40 shadow-sm">
+                          <div className="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4 z-10">
+                            <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#1b2b1f]/85 backdrop-blur-md text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#f4efe6] border border-[#c29053]/40 shadow-sm">
                               {resort.badge}
                             </span>
                           </div>
 
-                          {/* Image Carousel Controls */}
-                          {resort.gallery.length > 1 && (
+                          {/* Desktop Hover Carousel Controls */}
+                          {galleryImages.length > 1 && (
                             <>
                               <button
-                                onClick={(e) => prevImage(e, resort.id, resort.gallery.length)}
+                                type="button"
+                                onClick={(e) => prevImage(e, resort.id, galleryImages.length)}
                                 aria-label="Previous photo"
-                                className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-sm flex items-center justify-center transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100"
+                                className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white backdrop-blur-sm items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-10 cursor-pointer"
                               >
                                 <ChevronLeft className="w-4 h-4" />
                               </button>
                               <button
-                                onClick={(e) => nextImage(e, resort.id, resort.gallery.length)}
+                                type="button"
+                                onClick={(e) => nextImage(e, resort.id, galleryImages.length)}
                                 aria-label="Next photo"
-                                className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 text-white backdrop-blur-sm flex items-center justify-center transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100"
+                                className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/75 text-white backdrop-blur-sm items-center justify-center transition-all opacity-0 group-hover:opacity-100 z-10 cursor-pointer"
                               >
                                 <ChevronRight className="w-4 h-4" />
                               </button>
-
-                              {/* Dot Indicators */}
-                              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center space-x-1.5 z-10">
-                                {resort.gallery.slice(0, 5).map((_, idx) => (
-                                  <span
-                                    key={idx}
-                                    className={`h-1.5 rounded-full transition-all ${idx === currentImgIdx
-                                        ? "w-5 bg-[#c29053]"
-                                        : "w-1.5 bg-white/60"
-                                      }`}
-                                  />
-                                ))}
-                              </div>
                             </>
                           )}
 
-                          {/* Starting Price Pill */}
-                          <div className="absolute bottom-3 right-4 z-10">
-                            <span className="px-3 py-1 rounded-full bg-[#1b2b1f]/90 text-white text-xs font-semibold tracking-wide border border-white/20">
+                          {/* Bottom Bar: Dot Indicators + Starting Price Pill */}
+                          <div className="pointer-events-none absolute bottom-3 left-3 right-3 sm:left-4 sm:right-4 z-10 flex items-center justify-between gap-2">
+                            {galleryImages.length > 1 ? (
+                              <div className="pointer-events-auto flex items-center space-x-1.5 bg-black/40 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
+                                {galleryImages.map((_, idx) => (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    aria-label={`View photo ${idx + 1}`}
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      scrollToImage(resort.id, idx);
+                                    }}
+                                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                      idx === currentImgIdx
+                                        ? "w-4 sm:w-5 bg-[#c29053]"
+                                        : "w-1.5 bg-white/60 hover:bg-white"
+                                    }`}
+                                  />
+                                ))}
+                              </div>
+                            ) : (
+                              <span />
+                            )}
+
+                            <span className="px-2.5 sm:px-3 py-1 rounded-full bg-[#1b2b1f]/90 text-white text-[11px] sm:text-xs font-semibold tracking-wide border border-white/20 shrink-0">
                               From {resort.startingPrice} <span className="font-light text-white/70">/ night</span>
                             </span>
                           </div>
                         </div>
 
                         {/* Property Details Body */}
-                        <div className="p-6 sm:p-7 space-y-4">
+                        <Link
+                          href={`/resorts/${resort.slug}`}
+                          className="block p-4 sm:p-7 space-y-3.5 sm:space-y-4 cursor-pointer"
+                        >
                           {/* Location & Title */}
                           <div>
                             <div className="flex items-center space-x-1.5 text-xs text-[#737a71] font-medium mb-1">
                               <MapPin className="w-3.5 h-3.5 text-[#b58742]" />
                               <span>{resort.location}</span>
-                              <span>•</span>
-                              <span>{resort.elevation}</span>
                             </div>
                             <h3 className="text-xl sm:text-2xl font-serif font-semibold text-[#1d2b1f] group-hover:text-[#b58742] transition-colors">
                               {resort.name}
@@ -275,22 +331,15 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
                               </span>
                             ))}
                           </div>
-                        </div>
+                        </Link>
                       </div>
 
-                      {/* Card Footer Actions */}
-                      <div className="p-6 sm:p-7 pt-0 flex items-center justify-between gap-3 border-t border-[#f2ede4] mt-4 pt-4">
-                        <Link
-                          href={`/resorts/${resort.slug}`}
-                          className="flex-1 inline-flex items-center justify-center space-x-2 py-3 px-4 rounded-full border border-[#1d2b1f] hover:bg-[#1d2b1f] text-[#1d2b1f] hover:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-200"
-                        >
-                          <span>View Details</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-
+                      {/* Card Footer Action */}
+                      <div className="p-4 sm:p-7 border-t border-[#f2ede4] mt-2 sm:mt-4 pt-4">
                         <button
+                          type="button"
                           onClick={() => onOpenBooking && onOpenBooking(resort.slug)}
-                          className="flex-1 inline-flex items-center justify-center space-x-2 py-3 px-4 rounded-full bg-[#c29053] hover:bg-[#ad7e43] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-md transition-all duration-200 active:scale-95"
+                          className="w-full inline-flex items-center justify-center space-x-2 py-2.5 sm:py-3 px-4 rounded-full bg-[#c29053] hover:bg-[#ad7e43] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-md transition-all duration-200 active:scale-95 cursor-pointer"
                         >
                           <span>Book Now</span>
                         </button>
@@ -321,8 +370,7 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
 
               {/* Concierge Call to Action */}
               <div className="bg-[#FAF7F2] rounded-2xl p-5 max-w-md mx-auto border border-[#E8E2D5] text-left space-y-2">
-                <div className="flex items-center space-x-2 text-xs font-semibold text-[#1d2b1f]">
-                  <Sparkles className="w-4 h-4 text-[#c29053]" />
+                <div className="flex items-center text-xs font-semibold text-[#1d2b1f]">
                   <span>Planning an escape to {activeDestinationInfo.name}?</span>
                 </div>
                 <p className="text-xs text-[#5e665d] font-light">

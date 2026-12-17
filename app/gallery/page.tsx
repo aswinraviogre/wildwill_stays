@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingModal from "@/components/BookingModal";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import { Sparkles, Maximize2, X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
+import { Maximize2, X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
 
 interface GalleryPhoto {
   url: string;

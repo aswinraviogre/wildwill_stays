@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Home, Sparkles, Heart } from "lucide-react";
+import { Home, Heart } from "lucide-react";
 
 export default function ThoughtfullyChosen() {
   return (
@@ -19,7 +19,7 @@ export default function ThoughtfullyChosen() {
           </h2>
 
           <p className="text-[#5e665d] text-sm sm:text-base font-light leading-relaxed max-w-2xl">
-            We value your privacy, comfort and peace of mind. Each property is carefully selected, and we offer personalized service to make your stay feel effortless and truly yours.
+            Quiet stays, private pools, scenic views and personalized hospitality.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export default function ThoughtfullyChosen() {
                 PERSONALIZED SERVICE
               </span>
               <span className="text-[11px] text-[#737a71] font-light">
-                Butler &amp; curated farm dining
+                Personalized care for every guest
               </span>
             </div>
           </div>

@@ -8,16 +8,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BookingModal from "@/components/BookingModal";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import WhatsAppEnquiryCard from "@/components/WhatsAppEnquiryCard";
 import {
-  Sparkles,
   MapPin,
   Calendar,
   Maximize2,
   CheckCircle2,
   ArrowRight,
   ChevronRight,
-  Compass,
+  ChevronDown,
   UtensilsCrossed,
   X,
   ChevronLeft,
@@ -70,7 +68,7 @@ const renderAmenityIcon = (iconName: string, className = "w-4 h-4") => {
     case "Gamepad2":
       return <Gamepad2 className={className} />;
     default:
-      return <Sparkles className={className} />;
+      return <CheckCircle2 className={className} />;
   }
 };
 
@@ -82,6 +80,7 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentLightboxIndex, setCurrentLightboxIndex] = useState(0);
+  const [galleryExpanded, setGalleryExpanded] = useState(false);
 
   const handleOpenBooking = () => {
     setBookingModalOpen(true);
@@ -117,33 +116,35 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
         {/* Property Heading & Top Prominent Book Now Entry Point */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E8E2D5]">
           <div className="space-y-2 max-w-3xl">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#1b2b1f] text-[#e2ba84] text-[11px] font-semibold uppercase tracking-[0.2em] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{resort.badge}</span>
-            </div>
-
             <h1 className="text-3xl sm:text-5xl font-serif font-medium text-[#1d2b1f] tracking-tight leading-tight">
-              {resort.name}
+              {resort.name.replace(/^Wildvill\s+/i, "")}
             </h1>
 
             <p className="text-[#c29053] text-sm sm:text-base font-medium">
               {resort.tagline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#5e665d] pt-1">
-              <div className="flex items-center space-x-1.5">
-                <MapPin className="w-4 h-4 text-[#c29053]" />
-                <span>{resort.location}</span>
-              </div>
-              <span>•</span>
-              <div className="flex items-center space-x-1.5">
-                <Compass className="w-4 h-4 text-[#c29053]" />
-                <span>{resort.elevation}</span>
-              </div>
-              <span>•</span>
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#5e665d] pt-1">
               <div className="font-semibold text-[#1d2b1f]">
                 From {resort.startingPrice} <span className="text-[#737a71] font-light">/ night</span>
               </div>
+              {resort.baseOccupancy && (
+                <>
+                  <span>•</span>
+                  <div className="flex items-center space-x-1.5 font-medium text-[#1d2b1f]">
+                    <Users className="w-4 h-4 text-[#c29053]" />
+                    <span>{resort.baseOccupancy}</span>
+                  </div>
+                </>
+              )}
+              {resort.extraPersonCharge && (
+                <>
+                  <span>•</span>
+                  <span className="font-normal text-[#5e665d]">
+                    {resort.extraPersonCharge}
+                  </span>
+                </>
+              )}
             </div>
           </div>
 
@@ -151,9 +152,8 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               onClick={handleOpenBooking}
-              className="px-8 py-3.5 rounded-full bg-[#c29053] hover:bg-[#ad7e43] text-white font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center space-x-2"
+              className="px-8 py-3.5 rounded-full bg-[#c29053] hover:bg-[#ad7e43] text-white font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center"
             >
-              <Sparkles className="w-4 h-4 text-white" />
               <span>Book Now</span>
             </button>
 
@@ -166,7 +166,7 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
               className="px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-sm transition-all active:scale-95 flex items-center space-x-2"
             >
               <MessageSquare className="w-4 h-4 fill-white" />
-              <span>WhatsApp Concierge</span>
+              <span>Whatsapp Support</span>
             </a>
           </div>
         </div>
@@ -220,20 +220,46 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
           </div>
         </div>
 
-        {/* 4.B VIEW MORE IMAGE GALLERY BUTTON */}
-        <div className="flex items-center justify-between pt-2">
-          <p className="text-xs text-[#737a71] font-light">
-            Showing 3 of {resort.gallery.length} verified photos of {resort.name}
-          </p>
+        {/* 4.B VIEW MORE IMAGE GALLERY TRIGGER */}
+        {!galleryExpanded && resort.gallery.length > 3 && (
+          <div className="flex flex-col items-center justify-center pt-2 text-center">
+            <button
+              type="button"
+              onClick={() => setGalleryExpanded(true)}
+              aria-expanded={galleryExpanded}
+              className="group inline-flex flex-col items-center gap-1.5 px-6 py-2.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[#E8E2D5] hover:border-[#c29053]/60 text-[#1d2b1f] transition-all shadow-xs hover:shadow-md cursor-pointer"
+            >
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                View More
+              </span>
+              <ChevronDown className="w-4 h-4 text-[#c29053] transition-transform duration-300 group-hover:translate-y-0.5" />
+            </button>
+          </div>
+        )}
 
-          <button
-            onClick={() => openLightbox(0)}
-            className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[#E8E2D5] text-[#1d2b1f] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-xs hover:shadow-md"
-          >
-            <Images className="w-4 h-4 text-[#c29053]" />
-            <span>View More Photos ({resort.gallery.length})</span>
-          </button>
-        </div>
+        {/* Expanded Downward Photo Grid */}
+        {galleryExpanded && resort.gallery.length > 3 && (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 pt-2 animate-calendar-reveal">
+            {resort.gallery.slice(3).map((imgUrl, idx) => (
+              <div
+                key={idx}
+                onClick={() => openLightbox(idx + 3)}
+                className="relative h-40 sm:h-48 lg:h-52 rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer group shadow-md"
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                  style={{ backgroundImage: `url(${imgUrl})` }}
+                />
+                <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
+                  <span className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white">
+                    <Maximize2 className="w-5 h-5" />
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* 4.C PROPERTY INFORMATION AND AMENITIES */}
@@ -243,11 +269,8 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-8 space-y-6">
             <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#b58742]">
-                The Sanctuary Experience
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-serif font-medium text-[#1d2b1f]">
-                Crafted for Complete Seclusion &amp; Natural Immersion
+              <h2 className="text-[17px] sm:text-[25px] font-serif font-medium text-[#1d2b1f]">
+                THE SPACE
               </h2>
             </div>
 
@@ -256,6 +279,33 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                 <p key={pIdx}>{para}</p>
               ))}
             </div>
+
+            {resort.propertyDetails && (
+              <div className="pt-4 space-y-5 text-[#4e574d] text-base sm:text-lg leading-relaxed font-light">
+                <h3 className="text-[17px] sm:text-[25px] font-serif font-medium text-[#1d2b1f]">
+                  PROPERTY DETAILS
+                </h3>
+
+                <p>{resort.propertyDetails.intro}</p>
+
+                <div className="space-y-5">
+                  {resort.propertyDetails.sections.map((section, sIdx) => (
+                    <div key={sIdx} className="space-y-2.5">
+                      <h4 className="text-sm sm:text-base font-semibold text-[#1d2b1f]">
+                        {section.title}
+                      </h4>
+                      <ul className="space-y-1.5 pl-5 list-disc marker:text-[#c29053] text-sm sm:text-base">
+                        {section.items.map((item, iIdx) => (
+                          <li key={iIdx}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+
+                <p>{resort.propertyDetails.closing}</p>
+              </div>
+            )}
 
             {/* Amenities Grid with Icons */}
             <div className="pt-6 space-y-4">
@@ -284,6 +334,41 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                 ))}
               </div>
             </div>
+
+            {/* Property Location */}
+            {resort.mapUrl && (
+              <div className="pt-4 space-y-3.5">
+                <h3 className="text-sm font-serif font-semibold uppercase tracking-[0.16em] text-[#1d2b1f]">
+                  Location
+                </h3>
+
+                <a
+                  href={resort.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E2D5] shadow-xs hover:border-[#c29053]/60 hover:shadow-sm transition-all"
+                >
+                  <div className="flex items-start sm:items-center space-x-3.5 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#c29053]/30 flex items-center justify-center text-[#c29053] shrink-0">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#1d2b1f]">
+                        {resort.name.replace(/^Wildvill\s+/i, "")} &mdash; {resort.location}
+                      </div>
+                      <div className="text-xs text-[#6e756c] font-light mt-0.5">
+                        View exact pin &amp; driving directions on Google Maps
+                      </div>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-full bg-[#1b2b1f] group-hover:bg-[#2a3f2e] text-white text-xs font-semibold uppercase tracking-wider shrink-0 transition-colors">
+                    <span>Open in Maps</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#e2ba84] transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Booking Quick Card on Desktop */}
@@ -298,6 +383,18 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                 </span>
                 <span className="text-xs text-[#737a71]">/ night</span>
               </div>
+              {(resort.baseOccupancy || resort.extraPersonCharge) && (
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5e665d] mt-1.5">
+                  {resort.baseOccupancy && (
+                    <span className="inline-flex items-center space-x-1 font-medium text-[#1d2b1f]">
+                      <Users className="w-3.5 h-3.5 text-[#c29053]" />
+                      <span>{resort.baseOccupancy}</span>
+                    </span>
+                  )}
+                  {resort.baseOccupancy && resort.extraPersonCharge && <span>•</span>}
+                  {resort.extraPersonCharge && <span>{resort.extraPersonCharge}</span>}
+                </div>
+              )}
               <p className="text-[11px] text-[#737a71] mt-1">
                 Includes private gated access, all washroom facilities &amp; high-speed Wi-Fi.
               </p>
@@ -349,8 +446,12 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-[#b58742]">
-                  <UtensilsCrossed className="w-4 h-4" />
-                  <span>Culinary Freedom</span>
+                  {resort.diningHighlight.iconName === "Sun" ? (
+                    <Sun className="w-4 h-4" />
+                  ) : (
+                    <UtensilsCrossed className="w-4 h-4" />
+                  )}
+                  <span>{resort.diningHighlight.eyebrow || "Culinary Freedom"}</span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d2b1f]">
                   {resort.diningHighlight.title}
@@ -370,12 +471,38 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 h-64 sm:h-72 rounded-2xl overflow-hidden border border-[#E8E2D5] shadow-md">
+              {resort.diningHighlight.images && resort.diningHighlight.images.length > 1 ? (
                 <div
-                  className="w-full h-full bg-cover bg-center"
-                  style={{ backgroundImage: `url(${resort.diningHighlight.image})` }}
-                />
-              </div>
+                  className={`lg:col-span-5 grid ${
+                    resort.diningHighlight.images.length >= 3
+                      ? "grid-cols-2 gap-2.5 sm:gap-3"
+                      : "grid-cols-1 sm:grid-cols-2 gap-3"
+                  }`}
+                >
+                  {resort.diningHighlight.images.map((imgUrl, imgIdx) => (
+                    <div
+                      key={imgIdx}
+                      className={`${
+                        resort.diningHighlight.images!.length >= 3
+                          ? "h-36 sm:h-44 lg:h-40"
+                          : "h-52 sm:h-60 lg:h-64"
+                      } rounded-2xl overflow-hidden border border-[#E8E2D5] shadow-md group`}
+                    >
+                      <div
+                        className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                        style={{ backgroundImage: `url(${imgUrl})` }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="lg:col-span-5 h-64 sm:h-72 rounded-2xl overflow-hidden border border-[#E8E2D5] shadow-md">
+                  <div
+                    className="w-full h-full bg-cover bg-center"
+                    style={{ backgroundImage: `url(${resort.diningHighlight.image})` }}
+                  />
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -474,11 +601,6 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
             </div>
           </div>
         )}
-
-        {/* Direct WhatsApp Concierge Card */}
-        <div>
-          <WhatsAppEnquiryCard resortName={resort.name} resortSlug={resort.slug} />
-        </div>
 
         {/* 5. RECOMMENDED PROPERTY SECTION */}
         {otherResorts.length > 0 && (

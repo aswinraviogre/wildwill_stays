@@ -4,7 +4,6 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { RESORTS_DATA } from "@/data/resortsData";
 import {
-  Sparkles,
   Bath,
   Compass,
   Waves,
@@ -61,7 +60,7 @@ const renderAmenityIcon = (name: string, className = "w-4 h-4") => {
     case "Car":
       return <Car className={className} />;
     default:
-      return <Sparkles className={className} />;
+      return <ShieldCheck className={className} />;
   }
 };
 
@@ -135,8 +134,7 @@ export default function PropertySwitcher({ onOpenBooking }: PropertySwitcherProp
         {/* ---------------- SaffronStays SECTION HEADER ALIGNMENT ---------------- */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-2 pb-4">
           <div>
-            <div className="flex items-center space-x-2 text-[#d98e0e] text-xs font-bold uppercase tracking-[0.2em] mb-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#fba919]" />
+            <div className="flex items-center text-[#d98e0e] text-xs font-bold uppercase tracking-[0.2em] mb-1.5">
               <span>Signature Wayanad Collection</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-[#111b29] tracking-tight">
@@ -344,8 +342,7 @@ export default function PropertySwitcher({ onOpenBooking }: PropertySwitcherProp
 
                     {/* Action Buttons */}
                     <div className="pt-4 border-t border-[#ece7de] flex items-center justify-between gap-3">
-                      <div className="flex items-center space-x-1.5 text-xs text-[#d98e0e] font-semibold tracking-wide">
-                        <Sparkles className="w-3.5 h-3.5" />
+                      <div className="flex items-center text-xs text-[#d98e0e] font-semibold tracking-wide">
                         <span>Private Sanctuary</span>
                       </div>
 
@@ -454,8 +451,7 @@ export default function PropertySwitcher({ onOpenBooking }: PropertySwitcherProp
                 {/* Right: Estate Specifications & Actions */}
                 <div className="lg:col-span-5 space-y-5">
                   <div>
-                    <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#fff6e6] border border-[#fba919]/30 text-[#d98e0e] text-xs font-semibold uppercase tracking-wider mb-2">
-                      <Sparkles className="w-3 h-3 text-[#fba919]" />
+                    <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#fff6e6] border border-[#fba919]/30 text-[#d98e0e] text-xs font-semibold uppercase tracking-wider mb-2">
                       <span>{activeTabResort.badge}</span>
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#111b29]">

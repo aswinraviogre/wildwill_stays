@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ChevronDown, MapPin, MessageSquare, Sparkles } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, MapPin, MessageSquare } from "lucide-react";
 import { RESORTS_DATA } from "@/data/resortsData";
 import { CONTACT_CONFIG, buildWhatsAppUrl } from "@/constants/contact";
 import BrandLogo from "@/components/BrandLogo";
@@ -116,9 +116,8 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
             <div className="flex items-center space-x-2.5">
               <button
                 onClick={() => onOpenBooking && onOpenBooking()}
-                className="hidden sm:inline-flex items-center space-x-1.5 px-5 py-2.5 rounded-full bg-[#c29053] hover:bg-[#ad7e43] text-white text-xs font-semibold tracking-wider uppercase shadow-xs hover:shadow-md transition-all active:scale-95"
+                className="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-[#c29053] hover:bg-[#ad7e43] text-white text-xs font-semibold tracking-wider uppercase shadow-xs hover:shadow-md transition-all active:scale-95"
               >
-                <Sparkles className="w-3.5 h-3.5 text-white" />
                 <span>Book Now</span>
               </button>
 
@@ -222,9 +221,8 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
                 setMobileMenuOpen(false);
                 if (onOpenBooking) onOpenBooking();
               }}
-              className="w-full py-3 text-xs text-white bg-[#c29053] hover:bg-[#ad7e43] rounded-full font-semibold uppercase tracking-wider shadow-md transition-colors flex items-center justify-center space-x-2"
+              className="w-full py-3 text-xs text-white bg-[#c29053] hover:bg-[#ad7e43] rounded-full font-semibold uppercase tracking-wider shadow-md transition-colors flex items-center justify-center"
             >
-              <Sparkles className="w-4 h-4" />
               <span>Book Now</span>
             </button>
 
@@ -235,7 +233,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
               className="flex items-center justify-center space-x-2 w-full py-3 text-xs text-white bg-[#25D366] hover:bg-[#20ba59] rounded-full font-semibold shadow-xs transition-colors"
             >
               <MessageSquare className="w-4 h-4 fill-white" />
-              <span>WhatsApp Concierge</span>
+              <span>Whatsapp Support</span>
             </a>
           </div>
         </div>

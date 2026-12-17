@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   CheckCircle2,
   Clock,
-  Sparkles,
   AlertCircle
 } from "lucide-react";
 import { buildWhatsAppUrl } from "@/constants/contact";
@@ -104,8 +103,7 @@ Hello Wildvill Concierge, I would like to check availability and enquire about s
         <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-48 h-48 bg-[#c29053]/15 rounded-full blur-2xl pointer-events-none" />
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-[#e2ba84] text-[11px] font-semibold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 text-[#e2ba84] text-[11px] font-semibold uppercase tracking-wider">
               <span>Direct Concierge Service</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-serif font-medium text-white tracking-tight">

@@ -7,7 +7,6 @@ import BookingModal from "@/components/BookingModal";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Link from "next/link";
 import {
-  Sparkles,
   ShieldCheck,
   Utensils,
   Compass,
@@ -27,8 +26,7 @@ export default function AboutPage() {
       {/* Hero Banner */}
       <section className="relative pt-36 pb-20 px-4 sm:px-6 lg:px-8 bg-white border-b border-[#ece7de] text-center overflow-hidden">
         <div className="max-w-4xl mx-auto space-y-5 relative z-10">
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#fff6e6] border border-[#fba919]/30 text-[#d98e0e] text-xs font-semibold uppercase tracking-[0.25em]">
-            <Sparkles className="w-3.5 h-3.5 text-[#fba919]" />
+          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#fff6e6] border border-[#fba919]/30 text-[#d98e0e] text-xs font-semibold uppercase tracking-[0.25em]">
             <span>Our Story & Philosophy</span>
           </div>
 
@@ -97,8 +95,7 @@ export default function AboutPage() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white border-y border-[#ece7de]">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center space-x-1.5 text-[#d98e0e] text-xs font-bold uppercase tracking-[0.2em] mb-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#fba919]" />
+            <div className="inline-flex items-center text-[#d98e0e] text-xs font-bold uppercase tracking-[0.2em] mb-2">
               <span>What Sets Us Apart</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-[#111b29] tracking-tight">
@@ -173,7 +170,7 @@ export default function AboutPage() {
               className="btn-saf-outline w-full sm:w-auto px-8 py-3.5 text-xs sm:text-sm font-semibold bg-white/10 text-white border-white/20 hover:bg-white hover:text-[#111b29] transition-all flex items-center justify-center space-x-2"
             >
               <Phone className="w-4 h-4 text-[#fba919]" />
-              <span>WhatsApp Concierge: {CONTACT_CONFIG.displayPhone}</span>
+              <span>Whatsapp Support: {CONTACT_CONFIG.displayPhone}</span>
             </a>
           </div>
         </div>

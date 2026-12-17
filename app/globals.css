@@ -105,6 +105,37 @@ body {
   }
 }
 
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes calendarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 /* Helper animation classes */
 .animate-fade-in {
   animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -120,6 +151,18 @@ body {
 
 .animate-float {
   animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 0.24s ease-out forwards;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-calendar-reveal {
+  animation: calendarReveal 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Brand Buttons & Cards */
@@ -179,4 +222,120 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #a89d8a;
+}
+
+/* Hero Heading Typography & Calm Entrance Animations */
+@keyframes heroLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(8px);
+    letter-spacing: 0.15em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+    letter-spacing: 0.02em;
+  }
+}
+
+@keyframes amberGlowPulse {
+  0%, 100% {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35), 0 0 12px rgba(233, 165, 91, 0.25);
+  }
+  50% {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35), 0 0 28px rgba(233, 165, 91, 0.65), 0 0 44px rgba(233, 165, 91, 0.3);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.hero-heading {
+  font-family: 'Cormorant Garamond', var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 6.2vw, 4.75rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #F6EBD9;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+  animation: heroFloat 6s ease-in-out 2.4s infinite;
+  will-change: transform;
+}
+
+.hero-line-1,
+.hero-line-2 {
+  display: inline-block;
+  letter-spacing: 0.02em;
+  will-change: transform, opacity, filter, letter-spacing;
+}
+
+.hero-line-1 {
+  font-weight: 300;
+  animation: heroLineReveal 1.8s ease-out both;
+}
+
+.hero-line-2 {
+  font-weight: 600;
+  animation: heroLineReveal 1.8s ease-out 0.6s both;
+}
+
+.hero-word-full {
+  color: #E9A55B;
+  animation: amberGlowPulse 4s ease-in-out 2.4s infinite;
+}
+
+.hero-subtext {
+  animation: heroFadeUp 1s ease-out 2.1s both;
+}
+
+.hero-cta {
+  animation: heroFadeUp 1s ease-out 2.6s both;
+}
+
+@media (max-width: 742px) {
+  .hero-heading {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-backdrop,
+  .animate-modal-panel,
+  .animate-calendar-reveal,
+  .hero-heading,
+  .hero-line-1,
+  .hero-line-2,
+  .hero-word-full,
+  .hero-subtext,
+  .hero-cta {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  .hero-line-1,
+  .hero-line-2 {
+    letter-spacing: 0.02em !important;
+  }
 }

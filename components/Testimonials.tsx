@@ -2,15 +2,14 @@
 
 import React from "react";
 import { TESTIMONIALS } from "@/data/resortsData";
-import { Star, CheckCircle, Sparkles } from "lucide-react";
+import { Star, CheckCircle } from "lucide-react";
 
 export default function Testimonials() {
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-[#FAF7F2] border-b border-[#E8E2D5] relative text-[#1d2b1f]">
       <div className="max-w-7xl mx-auto space-y-12">
         <div className="text-center max-w-2xl mx-auto">
-          <div className="inline-flex items-center space-x-1.5 text-[#b58742] text-xs font-bold uppercase tracking-[0.2em] mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center text-[#b58742] text-xs font-bold uppercase tracking-[0.2em] mb-2">
             <span>Verified Guest Experiences</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-medium text-[#1d2b1f] tracking-tight">
