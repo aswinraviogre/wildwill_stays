@@ -183,7 +183,7 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
                     Find Your Stay in Wayanad
                   </h2>
                   <p className="text-[#656e63] text-xs sm:text-sm mt-1 font-light max-w-2xl">
-                    Secluded coffee groves, glass chalets, and private pool villas managed with personalized hospitality.
+                    Heritage stays, private pool villas, and unique escapes.
                   </p>
                 </div>
 

@@ -469,7 +469,7 @@ Please share availability and direct booking details for these dates.`;
               {/* 1. SELECTED RETREAT */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5e665d] mb-2">
-                  1. Selected Retreat
+                  1. Selected Stays
                 </label>
                 <div className="p-3.5 sm:p-4 rounded-2xl bg-[#1b2b1f] text-white border border-[#c29053]/30 shadow-md flex items-center gap-3.5 sm:gap-4">
                   <div

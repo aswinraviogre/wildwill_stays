@@ -80,8 +80,8 @@ export const RESORTS_DATA: Resort[] = [
     location: "Wayanad, Kerala",
     elevation: "2,400 ft Above Sea Level",
     mapUrl: "https://maps.app.goo.gl/peumzYZgWprneHuA9?g_st=ic",
-    startingPrice: "₹18,000",
-    baseOccupancy: "12 Guests",
+    startingPrice: "₹10,500",
+    baseOccupancy: "8 Guests",
     extraPersonCharge: "Extra Person ₹1,000 / head",
     heroImage: "/images/geo-greens/villa-exterior-day.jpg",
     gallery: [
@@ -237,7 +237,7 @@ export const RESORTS_DATA: Resort[] = [
         tagline: "Air-conditioned master suite with private attached washroom & hot water",
         capacity: "2-3 Guests",
         size: "420 sq.ft",
-        pricePerNight: "₹18,000",
+        pricePerNight: "₹10,500",
         image: "/images/geo-greens/villa-exterior-night.jpg",
         features: ["King Size Bed", "Attached Modern Washroom", "24/7 Hot Water Shower", "Air Conditioning", "Lawn & Pool View"]
       },
@@ -247,7 +247,7 @@ export const RESORTS_DATA: Resort[] = [
         tagline: "Spacious air-conditioned room with private attached washroom",
         capacity: "2-3 Guests",
         size: "380 sq.ft",
-        pricePerNight: "₹18,000",
+        pricePerNight: "₹10,500",
         image: "/images/geo-greens/living-room-lounge.jpg",
         features: ["King Size Bed", "Attached Washroom", "Hot Water Facility", "Air Conditioning", "Wardrobe & Vanity"]
       },
@@ -257,7 +257,7 @@ export const RESORTS_DATA: Resort[] = [
         tagline: "Cozy bedroom with dedicated modern washroom and AC",
         capacity: "2-3 Guests",
         size: "360 sq.ft",
-        pricePerNight: "₹18,000",
+        pricePerNight: "₹10,500",
         image: "/images/geo-greens/indoor-swing-recreation.jpg",
         features: ["Queen Bed", "Dedicated Modern Washroom", "Hot Water Shower", "Air Conditioning", "Quiet Garden View"]
       }
