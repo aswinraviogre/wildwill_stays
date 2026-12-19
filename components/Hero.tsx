@@ -35,16 +35,16 @@ export default function Hero() {
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
           {/* Editorial Serif Headline */}
           <h1 className="hero-heading mb-4">
-            <span className="hero-line-1">Stay slow</span>{" "}
+            <span className="hero-line-1">Where the hills</span>{" "}
             <span className="hero-line-2">
-              Live <span className="hero-word-full">full</span>
+              go <span className="hero-word-full">quiet</span>
             </span>
           </h1>
 
           {/* Warm Ochre Tagline */}
           <div className="hero-subtext">
-            <p className="text-[#e2ba84] text-base sm:text-xl font-medium tracking-wide mb-8 drop-shadow-sm">
-              Make memories, cherish moments, stay together
+            <p className="hero-tagline text-[#e2ba84] text-xl sm:text-2xl mb-8">
+              Peaceful stays where time slows down
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export default function Hero() {
             {/* Primary Pill Button matching reference image */}
             <button
               onClick={scrollToDestinations}
-              className="group inline-flex items-center space-x-2.5 px-6 sm:px-7 py-3 rounded-full bg-[#1b2b1f]/90 hover:bg-[#1b2b1f] text-[#f4efe6] text-xs sm:text-sm font-semibold tracking-wider uppercase border border-[#c29053]/70 hover:border-[#e2ba84] shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer"
+              className="hero-cta-btn group inline-flex items-center space-x-2.5 px-7 sm:px-8 py-3 rounded-full bg-[#1b2b1f]/90 hover:bg-[#1b2b1f] text-[#f4efe6] text-sm sm:text-base font-semibold tracking-[0.18em] uppercase border border-[#c29053]/70 hover:border-[#e2ba84] shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
               <span>EXPLORE OUR STAYS</span>
               <ArrowRight className="w-4 h-4 text-[#e2ba84] group-hover:translate-x-1 transition-transform" />

@@ -218,7 +218,8 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
                                 scrollContainerRefs.current[resort.id] = el;
                               }}
                               onScroll={() => handleCardScroll(resort.id)}
-                              className="flex w-full h-full overflow-x-auto snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                              style={{ WebkitOverflowScrolling: "touch" }}
+                              className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth touch-pan-x overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                             >
                               {galleryImages.map((imgSrc, imgIdx) => (
                                 <div

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Resort, RESORTS_DATA } from "@/data/resortsData";
@@ -16,13 +16,13 @@ import {
   ArrowRight,
   ChevronRight,
   ChevronDown,
+  LayoutGrid,
   UtensilsCrossed,
   X,
   ChevronLeft,
   ChevronRight as ChevronRightIcon,
   Phone,
   MessageSquare,
-  Images,
   Bed,
   Users,
   ShieldCheck,
@@ -81,6 +81,28 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentLightboxIndex, setCurrentLightboxIndex] = useState(0);
   const [galleryExpanded, setGalleryExpanded] = useState(false);
+  const [amenitiesExpanded, setAmenitiesExpanded] = useState(false);
+  const [mobileSlideIndex, setMobileSlideIndex] = useState(0);
+  const mobileGalleryRef = useRef<HTMLDivElement | null>(null);
+
+  const handleMobileGalleryScroll = () => {
+    const container = mobileGalleryRef.current;
+    if (!container || container.clientWidth === 0) return;
+    const nextIdx = Math.round(container.scrollLeft / container.clientWidth);
+    if (nextIdx !== mobileSlideIndex) {
+      setMobileSlideIndex(nextIdx);
+    }
+  };
+
+  const scrollMobileToSlide = (idx: number) => {
+    const container = mobileGalleryRef.current;
+    if (!container) return;
+    container.scrollTo({
+      left: idx * container.clientWidth,
+      behavior: "smooth"
+    });
+    setMobileSlideIndex(idx);
+  };
 
   const handleOpenBooking = () => {
     setBookingModalOpen(true);
@@ -172,88 +194,152 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
         </div>
       </div>
 
-      {/* 4.A & 4.B PROPERTY IMAGE GALLERY & VIEW MORE BUTTON */}
+      {/* 4.A & 4.B AIRBNB-STYLE GALLERY (SMOOTH SWIPE ON MOBILE, 1+4 BENTO ON DESKTOP) */}
       <section className="py-4 sm:py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-3 sm:space-y-4">
-        {/* Gallery Layout: Prominent Main Image + Secondary Photos */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 rounded-3xl overflow-hidden">
-          {/* Main Hero Photo (prominent) */}
+        {/* Mobile Smooth Horizontal Swipe Carousel (< md) */}
+        <div className="md:hidden relative rounded-2xl overflow-hidden shadow-md border border-[#E8E2D5]/70 bg-white select-none">
           <div
-            onClick={() => openLightbox(0)}
-            className="md:col-span-8 relative h-80 sm:h-[420px] md:h-[460px] lg:h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer group shadow-md"
+            ref={mobileGalleryRef}
+            onScroll={handleMobileGalleryScroll}
+            style={{ WebkitOverflowScrolling: "touch" }}
+            className="flex w-full overflow-x-auto snap-x snap-mandatory scroll-smooth touch-pan-x overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div
-              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-              style={{ backgroundImage: `url(${resort.heroImage})` }}
-            />
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-            <div className="absolute bottom-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-semibold flex items-center space-x-2">
-              <Images className="w-4 h-4 text-[#e2ba84]" />
-              <span>Primary View</span>
-            </div>
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
-              <span className="p-3 rounded-full bg-white/20 backdrop-blur-md text-white">
-                <Maximize2 className="w-6 h-6" />
-              </span>
-            </div>
+            {resort.gallery.map((imgUrl, idx) => (
+              <div
+                key={idx}
+                onClick={() => openLightbox(idx)}
+                className="w-full h-72 sm:h-96 flex-none shrink-0 snap-start snap-always relative overflow-hidden cursor-pointer"
+              >
+                <div
+                  className="w-full h-full bg-cover bg-center"
+                  style={{ backgroundImage: `url(${imgUrl})` }}
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+              </div>
+            ))}
           </div>
 
-          {/* Secondary Thumbnail Photos */}
-          <div className="md:col-span-4 grid grid-cols-2 md:grid-cols-1 gap-3 sm:gap-4">
-            {resort.gallery.slice(1, 3).map((imgUrl, idx) => (
+          {/* Mobile Slide Controls & Counter */}
+          {resort.gallery.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous photo"
+                onClick={() =>
+                  scrollMobileToSlide(
+                    mobileSlideIndex === 0 ? resort.gallery.length - 1 : mobileSlideIndex - 1
+                  )
+                }
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white backdrop-blur-sm flex items-center justify-center z-10 active:scale-90 transition-all cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next photo"
+                onClick={() =>
+                  scrollMobileToSlide((mobileSlideIndex + 1) % resort.gallery.length)
+                }
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white backdrop-blur-sm flex items-center justify-center z-10 active:scale-90 transition-all cursor-pointer"
+              >
+                <ChevronRightIcon className="w-4 h-4" />
+              </button>
+            </>
+          )}
+
+          <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+            <div className="pointer-events-auto flex items-center space-x-1.5 bg-black/45 backdrop-blur-sm px-2.5 py-1.5 rounded-full overflow-x-auto max-w-[65%] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {resort.gallery.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`View photo ${idx + 1}`}
+                  onClick={() => scrollMobileToSlide(idx)}
+                  className={`h-1.5 rounded-full shrink-0 transition-all cursor-pointer ${
+                    idx === mobileSlideIndex ? "w-4 bg-[#c29053]" : "w-1.5 bg-white/60"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide shrink-0">
+              {mobileSlideIndex + 1} / {resort.gallery.length}
+            </div>
+          </div>
+        </div>
+
+        {/* Desktop 5-Photo Airbnb Bento Grid (md+) */}
+        <div className="hidden md:block relative rounded-3xl overflow-hidden shadow-md border border-[#E8E2D5]/70 bg-white">
+          <div className="grid grid-cols-4 grid-rows-2 gap-2">
+            {/* Hero Photo #1 (Left 50%, full height) */}
+            <div
+              onClick={() => openLightbox(0)}
+              className="col-span-2 row-span-2 relative h-[420px] lg:h-[480px] overflow-hidden cursor-pointer group"
+            >
+              <div
+                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                style={{ backgroundImage: `url(${resort.heroImage})` }}
+              />
+              <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="p-3 rounded-full bg-black/35 backdrop-blur-md text-white">
+                  <Maximize2 className="w-5 h-5" />
+                </span>
+              </div>
+            </div>
+
+            {/* Photos #2–#5 (Right 2x2 sub-grid) */}
+            {resort.gallery.slice(1, 5).map((imgUrl, idx) => (
               <div
                 key={idx}
                 onClick={() => openLightbox(idx + 1)}
-                className="relative h-36 sm:h-48 md:h-[222px] lg:h-[252px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer group shadow-md"
+                className="col-span-1 relative overflow-hidden cursor-pointer group"
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url(${imgUrl})` }}
                 />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
-                  <span className="p-2 rounded-full bg-white/20 backdrop-blur-md text-white">
-                    <Maximize2 className="w-5 h-5" />
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="p-2 rounded-full bg-black/35 backdrop-blur-md text-white">
+                    <Maximize2 className="w-4 h-4" />
                   </span>
                 </div>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* 4.B VIEW MORE IMAGE GALLERY TRIGGER */}
-        {!galleryExpanded && resort.gallery.length > 3 && (
-          <div className="flex flex-col items-center justify-center pt-2 text-center">
+          {/* Airbnb-style "Show all photos" trigger at bottom-right of 5th photo */}
+          {!galleryExpanded && resort.gallery.length > 5 && (
             <button
               type="button"
               onClick={() => setGalleryExpanded(true)}
               aria-expanded={galleryExpanded}
-              className="group inline-flex flex-col items-center gap-1.5 px-6 py-2.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[#E8E2D5] hover:border-[#c29053]/60 text-[#1d2b1f] transition-all shadow-xs hover:shadow-md cursor-pointer"
+              className="absolute bottom-4 right-4 z-10 inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white border border-[#1d2b1f]/15 text-[#1d2b1f] text-xs font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
             >
-              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">
-                View More
-              </span>
-              <ChevronDown className="w-4 h-4 text-[#c29053] transition-transform duration-300 group-hover:translate-y-0.5" />
+              <LayoutGrid className="w-3.5 h-3.5 text-[#1d2b1f]" />
+              <span>Show all photos</span>
             </button>
-          </div>
-        )}
+          )}
+        </div>
 
-        {/* Expanded Downward Photo Grid */}
-        {galleryExpanded && resort.gallery.length > 3 && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 pt-2 animate-calendar-reveal">
-            {resort.gallery.slice(3).map((imgUrl, idx) => (
+        {/* Expanded Downward Photo Grid (Desktop) */}
+        {galleryExpanded && resort.gallery.length > 5 && (
+          <div className="hidden md:grid grid-cols-3 lg:grid-cols-4 gap-3 pt-1 animate-calendar-reveal">
+            {resort.gallery.slice(5).map((imgUrl, idx) => (
               <div
                 key={idx}
-                onClick={() => openLightbox(idx + 3)}
-                className="relative h-40 sm:h-48 lg:h-52 rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer group shadow-md"
+                onClick={() => openLightbox(idx + 5)}
+                className="relative h-48 lg:h-52 rounded-2xl overflow-hidden cursor-pointer group shadow-sm border border-[#E8E2D5]/70"
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                   style={{ backgroundImage: `url(${imgUrl})` }}
                 />
-                <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors" />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/30">
-                  <span className="p-2.5 rounded-full bg-white/20 backdrop-blur-md text-white">
-                    <Maximize2 className="w-5 h-5" />
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="p-2.5 rounded-full bg-black/35 backdrop-blur-md text-white">
+                    <Maximize2 className="w-4 h-4" />
                   </span>
                 </div>
               </div>
@@ -286,7 +372,14 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                   PROPERTY DETAILS
                 </h3>
 
-                <p>{resort.propertyDetails.intro}</p>
+                <div className="space-y-2">
+                  {resort.propertyDetails.overviewTitle && (
+                    <h4 className="text-sm sm:text-base font-semibold text-[#1d2b1f]">
+                      {resort.propertyDetails.overviewTitle}
+                    </h4>
+                  )}
+                  <p>{resort.propertyDetails.intro}</p>
+                </div>
 
                 <div className="space-y-5">
                   {resort.propertyDetails.sections.map((section, sIdx) => (
@@ -294,16 +387,54 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                       <h4 className="text-sm sm:text-base font-semibold text-[#1d2b1f]">
                         {section.title}
                       </h4>
-                      <ul className="space-y-1.5 pl-5 list-disc marker:text-[#c29053] text-sm sm:text-base">
-                        {section.items.map((item, iIdx) => (
-                          <li key={iIdx}>{item}</li>
-                        ))}
-                      </ul>
+
+                      {section.intro && (
+                        <p className="text-sm sm:text-base">{section.intro}</p>
+                      )}
+
+                      {section.paragraphs && section.paragraphs.length > 0 && (
+                        <div className="space-y-2 text-sm sm:text-base">
+                          {section.paragraphs.map((para, pIdx) => (
+                            <p key={pIdx}>{para}</p>
+                          ))}
+                        </div>
+                      )}
+
+                      {section.subSections && section.subSections.length > 0 && (
+                        <div className="space-y-3 pl-1">
+                          {section.subSections.map((sub, subIdx) => (
+                            <div key={subIdx} className="space-y-1.5">
+                              <h5 className="text-xs sm:text-sm font-semibold text-[#b58742]">
+                                {sub.title}
+                              </h5>
+                              <ul className="space-y-1.5 pl-5 list-disc marker:text-[#c29053] text-sm sm:text-base">
+                                {sub.items.map((item, iIdx) => (
+                                  <li key={iIdx}>{item}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {section.items && section.items.length > 0 && (
+                        <ul className="space-y-1.5 pl-5 list-disc marker:text-[#c29053] text-sm sm:text-base">
+                          {section.items.map((item, iIdx) => (
+                            <li key={iIdx}>{item}</li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {section.closing && (
+                        <p className="text-sm sm:text-base pt-0.5">{section.closing}</p>
+                      )}
                     </div>
                   ))}
                 </div>
 
-                <p>{resort.propertyDetails.closing}</p>
+                {resort.propertyDetails.closing && (
+                  <p>{resort.propertyDetails.closing}</p>
+                )}
               </div>
             )}
 
@@ -316,23 +447,49 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {resort.amenities.map((amenity, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-start space-x-3.5 p-4 rounded-2xl bg-white border border-[#E8E2D5] shadow-xs hover:border-[#c29053]/50 transition-colors"
-                  >
-                    <div className="w-8 h-8 rounded-xl bg-[#FAF7F2] border border-[#c29053]/30 flex items-center justify-center text-[#c29053] shrink-0 mt-0.5">
-                      {renderAmenityIcon(amenity.iconName, "w-4 h-4")}
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-[#1d2b1f]">{amenity.name}</div>
-                      <div className="text-xs text-[#6e756c] font-light mt-0.5 leading-relaxed">
-                        {amenity.description}
+                {(amenitiesExpanded ? resort.amenities : resort.amenities.slice(0, 4)).map(
+                  (amenity, idx) => (
+                    <div
+                      key={idx}
+                      className={`flex items-start space-x-3.5 p-4 rounded-2xl bg-white border border-[#E8E2D5] shadow-xs hover:border-[#c29053]/50 transition-colors ${
+                        idx >= 4 ? "animate-calendar-reveal" : ""
+                      }`}
+                    >
+                      <div className="w-8 h-8 rounded-xl bg-[#FAF7F2] border border-[#c29053]/30 flex items-center justify-center text-[#c29053] shrink-0 mt-0.5">
+                        {renderAmenityIcon(amenity.iconName, "w-4 h-4")}
+                      </div>
+                      <div>
+                        <div className="text-sm font-semibold text-[#1d2b1f]">{amenity.name}</div>
+                        <div className="text-xs text-[#6e756c] font-light mt-0.5 leading-relaxed">
+                          {amenity.description}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  )
+                )}
               </div>
+
+              {resort.amenities.length > 4 && (
+                <div className="flex justify-center pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setAmenitiesExpanded((prev) => !prev)}
+                    aria-expanded={amenitiesExpanded}
+                    className="group inline-flex items-center space-x-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#FAF7F2] border border-[#E8E2D5] hover:border-[#c29053]/60 text-[#1d2b1f] text-xs font-semibold uppercase tracking-wider shadow-xs hover:shadow-sm transition-all cursor-pointer"
+                  >
+                    <span>
+                      {amenitiesExpanded
+                        ? "Show Less Amenities"
+                        : `View All ${resort.amenities.length} Amenities`}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#c29053] transition-transform duration-300 ${
+                        amenitiesExpanded ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Property Location */}
@@ -349,8 +506,12 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                   className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-[#E8E2D5] shadow-xs hover:border-[#c29053]/60 hover:shadow-sm transition-all"
                 >
                   <div className="flex items-start sm:items-center space-x-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#c29053]/30 flex items-center justify-center text-[#c29053] shrink-0">
-                      <MapPin className="w-5 h-5" />
+                    <div className="relative w-11 h-11 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-red-600 shrink-0 shadow-xs group-hover:bg-red-100 group-hover:scale-105 transition-all duration-200">
+                      <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500" />
+                      </span>
+                      <MapPin className="w-5 h-5 fill-red-500/15 text-red-600" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-[#1d2b1f]">
@@ -405,7 +566,7 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
                 onClick={handleOpenBooking}
                 className="w-full py-3.5 px-6 rounded-full bg-[#c29053] hover:bg-[#ad7e43] text-white font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-md transition-all active:scale-95"
               >
-                Reserve Now
+                Book Now
               </button>
 
               <a
@@ -606,9 +767,6 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
         {otherResorts.length > 0 && (
           <div className="pt-8 border-t border-[#E8E2D5] space-y-8">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#b58742]">
-                Sister Sanctuary
-              </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d2b1f]">
                 Recommended Retreat in Wayanad
               </h2>

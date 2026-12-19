@@ -23,13 +23,23 @@ export interface HouseRules {
   additionalRules: string[];
 }
 
-export interface PropertyDetails {
-  intro: string;
-  sections: {
+export interface PropertyDetailsSection {
+  title: string;
+  intro?: string;
+  items?: string[];
+  subSections?: {
     title: string;
     items: string[];
   }[];
-  closing: string;
+  paragraphs?: string[];
+  closing?: string;
+}
+
+export interface PropertyDetails {
+  overviewTitle?: string;
+  intro: string;
+  sections: PropertyDetailsSection[];
+  closing?: string;
 }
 
 export interface Resort {
@@ -82,18 +92,23 @@ export const RESORTS_DATA: Resort[] = [
     mapUrl: "https://maps.app.goo.gl/peumzYZgWprneHuA9?g_st=ic",
     startingPrice: "₹10,500",
     baseOccupancy: "8 Guests",
-    extraPersonCharge: "Extra Person ₹1,000 / head",
+    extraPersonCharge: "Extra Guest ₹1,000 / head",
     heroImage: "/images/geo-greens/villa-exterior-day.jpg",
     gallery: [
       "/images/geo-greens/villa-exterior-day.jpg",
-      "/images/geo-greens/villa-pool-moonlight.jpg",
-      "/images/geo-greens/pool-kids-area.jpg",
-      "/images/geo-greens/pool-night-palms.jpg",
       "/images/geo-greens/living-lounge.jpg",
-      "/images/geo-greens/dining-hall.jpg",
-      "/images/geo-greens/kitchen.jpg",
       "/images/geo-greens/bedroom-1.jpg",
+      "/images/geo-greens/villa-exterior-night.jpg",
+      "/images/geo-greens/dining-hall.jpg",
+      "/images/geo-greens/living-room-lounge.jpg",
+      "/images/geo-greens/tv-lounge-interior.jpg",
+      "/images/geo-greens/kitchen.jpg",
+      "/images/geo-greens/indoor-swing-recreation.jpg",
       "/images/geo-greens/bedroom-2.jpg",
+      "/images/geo-greens/modern-bathroom.jpg",
+      "/images/geo-greens/villa-pool-moonlight.jpg",
+      "/images/geo-greens/pool-night-palms.jpg",
+      "/images/geo-greens/pool-kids-area.jpg",
       "/images/geo-greens/terrace-games.jpg",
       "/images/geo-greens/carrom-zone.jpg"
     ],
@@ -297,49 +312,112 @@ export const RESORTS_DATA: Resort[] = [
     mapUrl: "https://maps.app.goo.gl/vXFCHsJSPf5PS2zb9?g_st=ic",
     startingPrice: "₹18,000",
     baseOccupancy: "12 Guests",
-    extraPersonCharge: "Extra Person ₹1,000 / head",
+    extraPersonCharge: "Extra Guest ₹1,000 / head",
     heroImage: "/images/whispering-woods/chalet-exterior.jpg",
     gallery: [
       "/images/whispering-woods/chalet-exterior.jpg",
       "/images/whispering-woods/glass-bedroom.jpg",
       "/images/whispering-woods/stone-pathway-villa.jpg",
       "/images/whispering-woods/two-story-residence.jpg",
+      "/images/whispering-woods/lake-view.jpg",
       "/images/whispering-woods/outdoor-pool.jpg",
-      "/images/whispering-woods/open-air-dining.jpg",
       "/images/whispering-woods/natural-rock-lawn.jpg",
+      "/images/whispering-woods/open-air-dining.jpg",
+      "/images/whispering-woods/patio-seating.jpg",
+      "/images/whispering-woods/bedroom-1.jpg",
+      "/images/whispering-woods/bedroom-2.jpg",
+      "/images/whispering-woods/group-dorm-hall.jpg",
       "/images/whispering-woods/childrens-play-area.jpg",
-      "/images/whispering-woods/boulder-forest-lawn.jpg"
+      "/images/whispering-woods/boulder-forest-lawn.jpg",
+      "/images/whispering-woods/bathroom.jpg"
     ],
     shortDescription:
       "Escape to an exclusive 4-bedroom private pool villa nestled within a serene 10-acre plantation in Wayanad. Wake up to breathtaking lake views from your private balcony, unwind in spacious interiors, and enjoy complete privacy surrounded by lush greenery. Perfect for families, friends, and celebrations, this is where luxury meets nature for an unforgettable getaway.",
     fullDescription:
-      "Escape to an exclusive 4-bedroom private pool villa nestled within a serene 10-acre plantation in Wayanad. Wake up to breathtaking lake views from your private balcony, unwind in spacious interiors, and enjoy complete privacy surrounded by lush greenery.\n\nPerfect for families, friends, and celebrations, this is where luxury meets nature for an unforgettable getaway.",
+      "No alarms. Just birdsong. 🌿\n\nOpen your eyes to a calm lake view, wrapped in one acre of greenery and flowers, with a private pool that's all yours.\n\nSplash away the afternoon, gather on the lawn in the evening, and lose track of time over long stories. No crowds, no noise, just you and your people.",
     propertyDetails: {
+      overviewTitle: "Property Overview",
       intro:
-        "Set within a serene 10-acre plantation in Wayanad, this exclusive 4-bedroom private pool villa offers complete privacy, panoramic lake views from your private balcony, and generous indoor and outdoor spaces ideal for families, friends, and celebrations.",
+        "Spread across approximately one acre of lush greenery, this private property is exclusively reserved for one group at a time, ensuring complete privacy throughout your stay. The property features a two-storey main villa and a standalone bedroom hut located right next to each other, along with a private swimming pool, kitchen, spacious dining area, and landscaped outdoor spaces. Ideal for families, groups of friends, and small private celebrations, the entire premises remain exclusively yours throughout your stay.",
       sections: [
         {
-          title: "Villa Features:",
+          title: "🛏️ Bedroom Layout",
+          subSections: [
+            {
+              title: "Main Villa – Two Floors",
+              items: [
+                "Ground Floor: Two king-size bedrooms, each with an attached washroom, air conditioning, and a private lake-facing balcony.",
+                "Upper Floor: One spacious dormitory-style bedroom with six single beds and two attached washrooms. This room is non-air-conditioned."
+              ]
+            },
+            {
+              title: "Standalone Bedroom Hut",
+              items: [
+                "A private bedroom hut located right next to the main villa.",
+                "One king-size bed, attached washroom, air conditioning, and a private lake-facing balcony."
+              ]
+            }
+          ],
+          closing:
+            "All four bedrooms offer private accommodation with beautiful views of the lake and surrounding greenery. The villa and hut are positioned close to each other, making it convenient for groups to stay together while enjoying comfortable private bedrooms."
+        },
+        {
+          title: "Reception, Kitchen & Dining",
+          intro: "A separate block near the entrance and parking area features:",
           items: [
-            "4 Air-conditioned bedrooms with comfortable bedding and storage",
-            "Spacious living and dining areas with TV and dedicated workspace",
-            "Fully equipped kitchen with refrigerator, blender, and cooking basics",
-            "Private balcony overlooking the lake and lush plantation greenery"
+            "Reception area for guest assistance.",
+            "Kitchen.",
+            "Spacious dining area.",
+            "Indoor games and activity space."
+          ],
+          closing:
+            "The property is accessible via a blacktop road, with convenient on-site parking near the entrance."
+        },
+        {
+          title: "🏊‍♀️ Private Outdoor Swimming Pool",
+          paragraphs: [
+            "A private swimming pool is located in the outdoor area between the accommodation and reception block, providing easy access for all guests."
           ]
         },
         {
-          title: "Private Pool & Outdoor Living:",
+          title: "⛳️ Outdoor Spaces & Activities",
+          intro:
+            "Surrounded by trees, plants, and natural greenery, the property offers spacious outdoor areas featuring:",
           items: [
-            "Exclusive private swimming pool surrounded by plantation greenery",
-            "Open-air dining pavilion and natural rock seating areas",
-            "Lush green lawn with hammock and dedicated children’s play area",
-            "Barbecue grill and outdoor fire pit for relaxed starlit evenings",
-            "Complimentary private on-site parking"
+            "Covered outdoor gathering space.",
+            "Natural rock-style seating area.",
+            "Children’s play area with swings, a seesaw, and a slider.",
+            "Spacious open lawn for outdoor activities.",
+            "Stone pathways across the lawn for leisurely walks."
+          ]
+        },
+        {
+          title: "🍗 Poolside Barbecue & Campfire",
+          paragraphs: [
+            "The poolside outdoor area features a dedicated barbecue grill setup, campfire arrangements, and space for evening gatherings.",
+            "Barbecue and campfire facilities are available on request at an additional charge and should be booked in advance, subject to availability."
+          ]
+        },
+        {
+          title: "🥳 Celebrations & Private Functions",
+          paragraphs: [
+            "The property is suitable for birthday celebrations, haldi functions, wedding anniversaries, and small family gatherings. Decorations and event arrangements are available at an additional charge, subject to advance booking and confirmation."
+          ]
+        },
+        {
+          title: "👥 Guest Capacity & Property Highlights",
+          items: [
+            "Property size: Approximately 1 acre.",
+            "Accommodation area: Approximately 2,000 sq. ft.",
+            "Bedrooms: 4 private bedrooms.",
+            "Standard sleeping capacity: 12 guests.",
+            "Larger groups: Up to approximately 23 guests with additional beds, subject to confirmation.",
+            "Air conditioning: Available in all three ground-floor bedrooms.",
+            "Non-AC accommodation: Upper-floor dormitory.",
+            "Facilities: Private swimming pool, dining area, reception, parking, indoor games, children’s play area, lawn, barbecue, and campfire."
           ]
         }
-      ],
-      closing:
-        "Surrounded by tranquil coffee groves and lake views, the estate offers gated seclusion while keeping Wayanad’s scenic viewpoints and local essentials within easy reach."
+      ]
     },
     accentColor: "#10b981",
     amenities: [
