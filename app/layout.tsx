@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wildvill Stays | Boutique Luxury Escapes in Wayanad, Kerala",
+  metadataBase: new URL("https://wildvillstays.com"),
+  title: "Wildvill Stays | Find the Right Place to Stay",
   description:
     "Discover the Wildvill Stays collection in Wayanad. Private valley coffee sanctuaries, cantilevered forest glass chalets, and dramatic cliffside infinity pool villas.",
   keywords: [
@@ -15,12 +16,20 @@ export const metadata: Metadata = {
     "Chembra Peak stay"
   ],
   openGraph: {
-    title: "Wildvill Stays | Boutique Luxury Escapes in Wayanad",
+    title: "Wildvill Stays | Find the Right Place to Stay",
     description:
       "Private valley coffee sanctuaries, cantilevered forest glass chalets, and cliffside infinity pool villas.",
     siteName: "Wildvill Stays",
     type: "website",
-    locale: "en_US"
+    locale: "en_US",
+    images: [
+      {
+        url: "/images/logo/wildvill-logo.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "Wildvill Stays Official Logo"
+      }
+    ]
   }
 };
 

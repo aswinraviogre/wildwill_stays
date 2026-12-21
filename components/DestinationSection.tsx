@@ -219,7 +219,7 @@ export default function DestinationSection({ onOpenBooking }: DestinationSection
                               }}
                               onScroll={() => handleCardScroll(resort.id)}
                               style={{ WebkitOverflowScrolling: "touch" }}
-                              className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth touch-pan-x overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                              className="flex w-full h-full overflow-x-auto snap-x snap-mandatory touch-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                             >
                               {galleryImages.map((imgSrc, imgIdx) => (
                                 <div

@@ -202,7 +202,7 @@ export default function ResortClientView({ resort }: ResortClientViewProps) {
             ref={mobileGalleryRef}
             onScroll={handleMobileGalleryScroll}
             style={{ WebkitOverflowScrolling: "touch" }}
-            className="flex w-full overflow-x-auto snap-x snap-mandatory scroll-smooth touch-pan-x overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex w-full overflow-x-auto snap-x snap-mandatory touch-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {resort.gallery.map((imgUrl, idx) => (
               <div

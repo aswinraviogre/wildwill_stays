@@ -205,7 +205,7 @@ export default function PropertySwitcher({ onOpenBooking }: PropertySwitcherProp
                         scrollContainerRefs.current[resort.id] = el;
                       }}
                       onScroll={() => handleCardScroll(resort.id)}
-                      className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth touch-pan-x [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                      className="flex w-full h-full overflow-x-auto snap-x snap-mandatory touch-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                     >
                       {allImages.map((imgSrc, imgIdx) => (
                         <div
